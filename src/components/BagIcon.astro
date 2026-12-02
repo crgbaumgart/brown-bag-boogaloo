@@ -1,0 +1,19 @@
+---
+// One little paper bag. state: delivered (full), packed (packed, waiting), todo (still to go)
+interface Props { state: 'delivered' | 'packed' | 'todo'; size?: number }
+const { state, size = 26 } = Astro.props;
+---
+<svg class={`bag bag--${state}`} width={size} height={size * 1.15} viewBox="0 0 40 46" aria-hidden="true">
+  <path class="body" d="M6 10 L34 10 L36 43 L4 43 Z" />
+  <path class="top" d="M6 10 l3 -5 l3 5 l3 -5 l3 5 l3 -5 l3 5 l3 -5 l3 5 l3 -5 l2 5" />
+  {state === 'delivered' && <path class="heart" d="M20 34 c-6 -4 -8 -7 -8 -10 a4 4 0 0 1 8 -1 a4 4 0 0 1 8 1 c0 3 -2 6 -8 10z" />}
+</svg>
+<style>
+  .bag .body, .bag .top { stroke: var(--cocoa); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+  .bag .top { fill: none; }
+  .bag--delivered .body { fill: var(--kraft); }
+  .bag--delivered .heart { fill: var(--sky); stroke: var(--cocoa); stroke-width: 1.6; }
+  .bag--packed .body { fill: var(--kraft-pale); }
+  .bag--todo .body { fill: none; stroke: #cbb7a8; stroke-dasharray: 3 3; }
+  .bag--todo .top { stroke: #cbb7a8; }
+</style>

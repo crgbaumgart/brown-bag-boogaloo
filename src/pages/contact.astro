@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import { Content, frontmatter } from '../content/contact.md';
+import { contact } from '../lib/data';
+const telHref = (p: string) => 'tel:' + p.replace(/[^\d+]/g, '');
+const key = contact.web3forms_key?.trim();
+---
+<Base title="Contact" description="Get in touch with Brown Bag Boogaloo to donate, volunteer, or partner.">
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">Contact</span>
+      <h1>{frontmatter.headline}</h1>
+      <div class="lede"><Content /></div>
+
+      <div class="grid grid-2 people">
+        {contact.people.map((p) => (
+          <div class="card person">
+            <div class="avatar" aria-hidden="true">{p.name.charAt(0)}</div>
+            <div>
+              <h3>{p.name}</h3>
+              {p.role && <p class="muted">{p.role}</p>}
+              {p.phone ? <a class="btn btn--ghost" href={telHref(p.phone)}>📞 {p.phone}</a> : <span class="muted">Phone number coming soon</span>}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="grid grid-2 lower">
+        <div class="card form-card">
+          <h2>Send a message</h2>
+          {key ? (
+            <form action="https://api.web3forms.com/submit" method="POST">
+              <input type="hidden" name="access_key" value={key} />
+              <input type="hidden" name="subject" value="New message from brownbagboogaloo.org" />
+              <input type="hidden" name="from_name" value="Brown Bag Boogaloo website" />
+              <input type="hidden" name="redirect" value={new URL('/thanks/', Astro.site).toString()} />
+              {/* honeypot: bots fill this in, humans never see it */}
+              <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" />
+              <label>Your name<input name="name" required autocomplete="name" /></label>
+              <label>Email or phone<input name="contact" required /></label>
+              <label>I'd like to…
+                <select name="topic">
+                  <option>Drop off donations</option>
+                  <option>Volunteer</option>
+                  <option>Donate money</option>
+                  <option>Partner with you</option>
+                  <option>Something else</option>
+                </select>
+              </label>
+              <label>Message<textarea name="message" rows="5" required></textarea></label>
+              <button class="btn btn--sky" type="submit">Send it →</button>
+            </form>
+          ) : (
+            <p class="muted">The contact form switches on once we add our form key. {contact.email ? <>Until then, email <a href={`mailto:${contact.email}`}>{contact.email}</a>.</> : 'Until then, call or text us.'}</p>
+          )}
+        </div>
+        <div class="card other">
+          <h2>Other ways</h2>
+          {contact.email && <p>✉️ <a href={`mailto:${contact.email}`}>{contact.email}</a></p>}
+          {contact.social.instagram && <p>📸 <a href={`https://instagram.com/${contact.social.instagram.replace(/^@/, '')}`}>@{contact.social.instagram.replace(/^@/, '')}</a></p>}
+          {contact.social.facebook && <p>👍 <a href={contact.social.facebook}>Facebook</a></p>}
+          <p>📍 Find us in person at the <a href="/">December giveaway</a> on the Denton Square.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .people { margin: 28px 0; }
+  .person { display: flex; gap: 18px; align-items: center; }
+  .person h3 { margin-bottom: 2px; }
+  .person p { margin-bottom: 10px; }
+  .avatar { flex-shrink: 0; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-size: 1.8rem; font-weight: 800; background: var(--kraft); border: var(--line); }
+  .person:nth-child(2) .avatar { background: var(--sky); }
+  .lower { align-items: start; }
+  form { display: grid; gap: 14px; }
+  label { display: grid; gap: 4px; font-weight: 700; font-size: 0.88rem; }
+  input, select, textarea { font: inherit; font-weight: 400; padding: 10px 12px; border: 2px solid var(--cocoa); border-radius: 10px; background: var(--paper); }
+  input:focus, select:focus, textarea:focus { outline: 3px solid var(--sky); outline-offset: 0; }
+  .hp { display: none; }
+  .other { background: var(--butter); }
+  form button { justify-self: start; }
+</style>
