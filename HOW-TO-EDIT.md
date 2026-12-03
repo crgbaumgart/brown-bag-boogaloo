@@ -90,13 +90,13 @@ Fill in a handle between the quotes and its button and QR code appear on the sit
 Leave it as `""` and the button stays hidden.
 
 ```yaml
-venmo: "brownbagproject"      # no @
+venmo: "brownbagboogaloo"      # no @
 cashapp: ""                   # no $ (empty = hidden)
-venmo_note: "Brown Bag Project | Winter Drive"
+venmo_note: "Brown Bag Boogaloo | Winter Drive"
 ```
 
 `venmo_note` is the note we ask people to use, so drive money is easy to spot. The Venmo
-button and QR code fill it in automatically. Change it for future drives (e.g. `"Brown Bag Project | Spring Drive"`).
+button and QR code fill it in automatically. Change it for future drives (e.g. `"Brown Bag Boogaloo | Spring Drive"`).
 
 > Only project contact info goes in this file. No personal names or numbers.
 
