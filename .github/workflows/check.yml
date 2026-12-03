@@ -1,0 +1,34 @@
+# ─────────────────────────────────────────────────────────────
+#  SAFETY CHECK: runs on every proposed change (pull request)
+#  and every push to main.
+#
+#  It builds the whole site exactly like Cloudflare will. If
+#  anything is broken (a YAML typo, a bad link format, a code
+#  error), this check turns red ❌ and the change can't be merged,
+#  so the live site never sees it.
+# ─────────────────────────────────────────────────────────────
+name: Site check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Type-check and build the site
+        run: npm run check
+      - name: Make sure every page was built
+        run: |
+          for p in index brown-bag-boogaloo/index mission/index contact/index about/index; do
+            test -f "dist/$p.html" || { echo "❌ Missing page: $p"; exit 1; }
+          done
+          echo "✅ All 5 pages built"

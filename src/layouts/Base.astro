@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { contact } from '../lib/data';
+import { contact, telHref } from '../lib/data';
 
 interface Props { title: string; description?: string }
 const { title, description = 'Brown Bag Boogaloo: neighbors handing neighbors bags of essentials in Denton, TX.' } = Astro.props;
@@ -66,7 +66,8 @@ const year = new Date().getFullYear();
         </div>
         <div class="foot-links">
           {nav.map((n) => <a href={n.href}>{n.label}</a>)}
-          {contact.email && <a href={`mailto:${contact.email}`}>{contact.email}</a>}
+          {contact.phone && <a href={telHref(contact.phone)}>📞 {contact.phone}</a>}
+          {contact.email && <a href={`mailto:${contact.email}`}>✉️ {contact.email}</a>}
         </div>
       </div>
       <p class="wrap muted copyright">© {year} Brown Bag Boogaloo</p>

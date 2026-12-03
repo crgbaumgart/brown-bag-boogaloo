@@ -15,7 +15,7 @@ giveaway:
   date: 2026-12-13
   time: "1:00 – 2:30 PM"
   place: "Denton Square"
-  place_detail: "Exact spot on the square coming soon. Look for the brown bags!"
+  place_detail: "Northeast corner of the square. Look for the brown bags!"
   map_link: "https://maps.google.com/?q=Denton+County+Courthouse-on-the-Square"
 
 collecting:
@@ -23,7 +23,7 @@ collecting:
   last_day_note: "Sunday morning, before the giveaway"
   area: "anywhere in DFW"
   # Add drop-off spots here as they're confirmed. Example:
-  #   - name: "Craig & Erin (Denton)"
+  #   - name: "Denton (project home base)"
   #     detail: "Text us to arrange a porch drop-off or pickup"
   dropoff_points: []
 

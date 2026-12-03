@@ -163,13 +163,14 @@ export const stats = (() => {
 
 // ── contact ──────────────────────────────────────────────────
 const contactSchema = z.object({
+  phone: z.string().nullish().transform((v) => v ?? ''),
   email: z.string().nullish().transform((v) => v ?? ''),
-  people: z.array(z.object({ name: z.string(), role: z.string().optional(), phone: z.string().nullish() })),
   social: z.object({ instagram: z.string().nullish(), facebook: z.string().nullish() }).partial().default({}),
   donate: z.object({
     venmo: z.string().nullish(),
     cashapp: z.string().nullish(),
     paypal: z.string().nullish(),
+    venmo_note: z.string().nullish(),
     wishlist_url: z.string().nullish(),
     wishlist_label: z.string().default('Shop our wishlist'),
   }),
@@ -178,13 +179,18 @@ const contactSchema = z.object({
 export const contact = load('contact.yaml', contactRaw, contactSchema);
 
 const clean = (s?: string | null) => (s ?? '').trim().replace(/^[@$]/, '');
+export const venmoNote = (contact.donate.venmo_note ?? '').trim();
+// Venmo payment links can pre-fill the note: venmo.com/<user>?txn=pay&note=...
+const venmoUrl = `https://venmo.com/${clean(contact.donate.venmo)}?txn=pay` + (venmoNote ? `&note=${encodeURIComponent(venmoNote)}` : '');
 export const payLinks = [
-  contact.donate.venmo && { name: 'Venmo', handle: '@' + clean(contact.donate.venmo), url: `https://venmo.com/u/${clean(contact.donate.venmo)}` },
+  contact.donate.venmo && { name: 'Venmo', handle: '@' + clean(contact.donate.venmo), url: venmoUrl, note: venmoNote },
   contact.donate.cashapp && { name: 'Cash App', handle: '$' + clean(contact.donate.cashapp), url: `https://cash.app/$${clean(contact.donate.cashapp)}` },
   contact.donate.paypal && { name: 'PayPal', handle: clean(contact.donate.paypal), url: `https://paypal.me/${clean(contact.donate.paypal)}` },
-].filter(Boolean) as { name: string; handle: string; url: string }[];
+].filter(Boolean) as { name: string; handle: string; url: string; note?: string }[];
 
 // ── formatting ───────────────────────────────────────────────
+export const telHref = (p: string) => 'tel:+1' + p.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+
 export const usd = (n: number, cents = true) =>
   n.toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: cents ? 2 : 0 });
 

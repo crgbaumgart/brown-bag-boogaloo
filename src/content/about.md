@@ -11,9 +11,7 @@ Craig promised himself that when he had the means again, he'd do the same. Now h
 
 ## Who we are
 
-**Craig** handles logistics: buying in bulk, keeping costs down, and building this website. **Erin** handles community and outreach: spreading the word, connecting with local groups, and making sure every bag goes out with a kind word.
-
-We're not a big organization. We're two neighbors who decided to stop wondering what to do and just start. If that sounds like you, [come help](/contact/).
+We're not a big organization. We're a couple of Denton neighbors who decided to stop wondering what to do and just start. If that sounds like you, [come help](/contact/).
 
 ## Why "Boogaloo"?
 
