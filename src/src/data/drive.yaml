@@ -1,0 +1,55 @@
+# ─────────────────────────────────────────────────────────────
+#  DECEMBER DONATION DRIVE — the details on the home page
+#
+#  Dates are written YEAR-MONTH-DAY, like 2026-12-13.
+#  Text with a colon (:) or a # in it needs "quotes around it".
+# ─────────────────────────────────────────────────────────────
+
+title: "December Donation Drive"
+year: 2026
+
+# How many bags we hope to hand out. The progress meters use this.
+bag_goal: 100
+
+giveaway:
+  date: 2026-12-13
+  time: "1:00 – 2:30 PM"
+  place: "Denton Square"
+  place_detail: "Northeast corner of the square. Look for the brown bags!"
+  map_link: "https://maps.google.com/?q=Denton+County+Courthouse-on-the-Square"
+
+collecting:
+  last_day: 2026-12-13
+  last_day_note: "Sunday morning, before the giveaway"
+  area: "anywhere in DFW"
+  # Add drop-off spots here as they're confirmed. Example:
+  #   - name: "Denton (project home base)"
+  #     detail: "Text us to arrange a porch drop-off or pickup"
+  dropoff_points: []
+
+leftovers:
+  date: 2026-12-14
+  note: "Anything we don't hand out on Sunday goes to local donation centers on Monday, so nothing goes to waste."
+
+# What we're asking people to bring. Each line is one bullet on the site.
+needs:
+  warm:
+    - "Socks (new, please. The #1 ask of every shelter)"
+    - Gloves and mittens
+    - Beanies and scarves
+    - Blankets and sleeping bags
+    - Jackets and coats (clean, gently used is great)
+    - Hand and foot warmers
+  food:
+    - Pop-top canned meals (no can opener needed)
+    - Tuna and chicken pouches
+    - Crackers, granola bars, trail mix
+    - Peanut butter packets
+    - Bottled water
+    - Soft snacks (easy on teeth)
+  care:
+    - Travel-size toothpaste, toothbrushes, soap
+    - Wet wipes and tissues
+    - Lip balm and lotion
+    - Pads and tampons
+    - Bandages

@@ -8,7 +8,7 @@ You only ever touch two folders, and everything happens in your web browser on G
 | Words on a page (headlines, paragraphs) | `src/content/` → the page's `.md` file |
 | Drive date, time, place, "what to bring" list | `src/data/drive.yaml` |
 | **Bag counts, money in, money spent** | `src/data/tracker.yaml` |
-| Phone numbers, email, Venmo, Cash App, wishlist link | `src/data/contact.yaml` |
+| Project phone, email, Venmo (and its note), Cash App, wishlist link | `src/data/contact.yaml` |
 | Prices / items in a brown bag | `src/data/bag-items.yaml` |
 
 Page files in `src/content/`:
@@ -90,9 +90,15 @@ Fill in a handle between the quotes and its button and QR code appear on the sit
 Leave it as `""` and the button stays hidden.
 
 ```yaml
-venmo: "brownbagboogaloo"     # no @
-cashapp: "brownbagboogaloo"   # no $
+venmo: "brownbagproject"      # no @
+cashapp: ""                   # no $ (empty = hidden)
+venmo_note: "Brown Bag Project | Winter Drive"
 ```
+
+`venmo_note` is the note we ask people to use, so drive money is easy to spot. The Venmo
+button and QR code fill it in automatically. Change it for future drives (e.g. `"Brown Bag Project | Spring Drive"`).
+
+> Only project contact info goes in this file. No personal names or numbers.
 
 ---
 

@@ -1,0 +1,213 @@
+# ─────────────────────────────────────────────────────────────
+#  WHAT GOES IN ONE BROWN BAG
+#  (converted from the "Brown Bag Boogaloo" spreadsheet, 2024 prices)
+#
+#  The website adds these up for you: cost per bag, the
+#  "what your $ buys" numbers, and the breakdown chart.
+#
+#  Each item:
+#    name        what it's called on the site
+#    category    one of: packaging, hygiene, first-aid, food,
+#                warmth, connection, cash
+#    per_bag     how many go in ONE bag
+#    pack_price  what the whole box/pack costs (dollars, no $ sign)
+#    pack_qty    how many come in that box/pack
+#    size        (optional) size or weight, in quotes
+#    seller      (optional) where we buy it
+#    essential   true = always in the bag, false = nice extra
+#    link        (optional) where to buy it
+#
+#  To change a price: edit pack_price. That's it.
+#  To remove an item: delete its whole block (from "- name" down).
+#  Keep the two-space indents exactly as they are.
+# ─────────────────────────────────────────────────────────────
+
+prices_as_of: "2024"
+
+items:
+  - name: "Brown Bag"
+    category: packaging
+    per_bag: 1
+    pack_price: 21.99
+    pack_qty: 500
+    seller: Amazon
+    essential: true
+    link: https://www.amazon.com/Perfect-Stix-Brown-Paper-Lunch/dp/B08GCXL6FQ
+  
+  - name: "Toothpaste (small)"
+    category: hygiene
+    per_bag: 1
+    pack_price: 16.8
+    pack_qty: 24
+    size: ".85 ounce"
+    seller: Amazon
+    essential: true
+    link: https://www.amazon.com/Crest-Cavity-Regular-Toothpaste-Travel/dp/B00908FOU4
+  
+  - name: "Toothbrush"
+    category: hygiene
+    per_bag: 1
+    pack_price: 29.99
+    pack_qty: 200
+    seller: Amazon
+    essential: true
+    link: https://www.amazon.com/Disposable-Toothbrushes-Individually-Affordable-Giveaways/dp/B09LH9NLJC/
+  
+  - name: "Laundry Soap"
+    category: hygiene
+    per_bag: 1
+    pack_price: 54.6
+    pack_qty: 200
+    seller: Amazon
+    essential: true
+    link: https://www.amazon.com/ECO-Amenities-Wholesale-Individually-Toiletries/dp/B08GLWHDW4
+  
+  - name: "Wet Wipes"
+    category: hygiene
+    per_bag: 4
+    pack_price: 39.27
+    pack_qty: 1000
+    seller: Amazon
+    essential: true
+    link: https://www.amazon.com/Handynaps-Pre-Moistened-Refreshing-Cleaning-Individually/dp/B076B2XGLS
+  
+  - name: "Soap Bar"
+    category: hygiene
+    per_bag: 1
+    pack_price: 48.99
+    pack_qty: 500
+    seller: Amazon
+    essential: true
+    link: https://www.amazon.com/Demissle-Individually-Bathroom-Toiletries-Cleansing/dp/B0C8JGMZBJ
+  
+  - name: "Bandages"
+    category: first-aid
+    per_bag: 4
+    pack_price: 36.2
+    pack_qty: 1500
+    seller: Amazon
+    essential: true
+    link: https://www.amazon.com/American-White-Cross-1304000-Adhesive/dp/B06Y96HDJM
+  
+  - name: "Cotton swabs"
+    category: hygiene
+    per_bag: 2
+    pack_price: 5.99
+    pack_qty: 200
+    seller: Amazon
+    essential: true
+    link: https://www.amazon.com/Individually-Wrapped-Cotton-Travel-Packaged/dp/B0BYJQ8Z4F
+  
+  - name: "Comb"
+    category: hygiene
+    per_bag: 1
+    pack_price: 21.99
+    pack_qty: 300
+    seller: Amazon
+    essential: true
+    link: https://www.amazon.com/Styling-Reusable-Plastic-Dressing-Homeless/dp/B0CJXXV9YC
+  
+  - name: "Razor + shave cream"
+    category: hygiene
+    per_bag: 1
+    pack_price: 18.49
+    pack_qty: 60
+    seller: Amazon
+    essential: true
+    link: https://www.amazon.com/dp/B0C23N9WDL
+  
+  - name: "Tuna Pack"
+    category: food
+    per_bag: 1
+    pack_price: 24.0
+    pack_qty: 24
+    seller: Amazon
+    essential: true
+  
+  - name: "Cracker Snack Pack"
+    category: food
+    per_bag: 1
+    pack_price: 17.99
+    pack_qty: 45
+    size: "1.38 ounce"
+    seller: Amazon
+    essential: true
+    link: https://www.amazon.com/Keebler-Sandwich-Crackers-Variety-Fructose/dp/B07TR6YVJL
+  
+  - name: "Candy (no chocolate)"
+    category: food
+    per_bag: 1
+    pack_price: 67.97
+    pack_qty: 430
+    seller: Amazon
+    essential: true
+    link: https://www.amazon.com/Signature-Assorted-Classic-Candy-Starburst/dp/B07GHWMYWP
+  
+  - name: "Zip-top bag (quart)"
+    category: packaging
+    per_bag: 2
+    pack_price: 9.3
+    pack_qty: 150
+    seller: Amazon
+    essential: true
+    link: https://www.amazon.com/Amazon-Basics-Quart-Storage-Count/dp/B0953XG36F
+  
+  - name: "Water Bottle"
+    category: food
+    per_bag: 1
+    pack_price: 4.28
+    pack_qty: 40
+    seller: Sams
+    essential: true
+    link: https://www.samsclub.com/p/members-mark-purified-bottled-water/prod2920474
+  
+  - name: "Socks (1 pair)"
+    category: warmth
+    per_bag: 1
+    pack_price: 52.0
+    pack_qty: 150
+    seller: Amazon
+    essential: true
+    link: https://www.amazon.com/Quarter-Athletic-Moisture-Wicking-Casual/dp/B09WY4881V
+  
+  - name: "Postcard"
+    category: connection
+    per_bag: 1
+    pack_price: 24.99
+    pack_qty: 300
+    seller: Amazon
+    essential: false
+    link: https://www.amazon.com/Sabary-Postcards-Mailable-Printable-Painting/dp/B0BX9LQQQ3
+  
+  - name: "Forever Stamp"
+    category: connection
+    per_bag: 1
+    pack_price: 13.8
+    pack_qty: 20
+    seller: USPS
+    essential: false
+    link: https://store.usps.com/store/product/buy-stamps/save-manatees-stamps-S_684804
+  
+  - name: "Pen"
+    category: connection
+    per_bag: 1
+    pack_price: 43.97
+    pack_qty: 400
+    seller: Amazon
+    essential: false
+    link: https://www.amazon.com/BIC-Large-Round-Ballpoint-Medium/dp/B08HR8KZ2V
+  
+  - name: "$1 bill"
+    category: cash
+    per_bag: 1
+    pack_price: 1.0
+    pack_qty: 1
+    essential: true
+  
+  - name: "Slim Jim"
+    category: food
+    per_bag: 1
+    pack_price: 24.98
+    pack_qty: 120
+    size: ".28 ounce"
+    essential: false

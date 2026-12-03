@@ -23,6 +23,7 @@ src/
   pages/            one file per page (index = December drive)
   layouts/Base.astro  header, nav, footer
   styles/global.css   palette + base styles
+wrangler.jsonc       Cloudflare settings (serve ./dist as a static site)
 scripts/
   spreadsheet_to_yaml.py   optional: regenerate bag-items.yaml from an .xlsx
 ```

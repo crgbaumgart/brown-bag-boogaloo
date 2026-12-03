@@ -1,0 +1,107 @@
+---
+import '../styles/global.css';
+import { contact, telHref } from '../lib/data';
+
+interface Props { title: string; description?: string }
+const { title, description = 'Brown Bag Boogaloo: neighbors handing neighbors bags of essentials in Denton, TX.' } = Astro.props;
+
+// The 5 menu items. Change the words on the left to rename a menu item.
+const nav = [
+  { label: 'December Donation Drive', short: 'Dec Drive', href: '/' },
+  { label: 'Brown Bag Boogaloo', short: 'The Bags', href: '/brown-bag-boogaloo/' },
+  { label: 'Mission', short: 'Mission', href: '/mission/' },
+  { label: 'Contact', short: 'Contact', href: '/contact/' },
+  { label: 'About', short: 'About', href: '/about/' },
+];
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const fullTitle = title === 'Home' ? 'Brown Bag Boogaloo · Denton, TX' : `${title} · Brown Bag Boogaloo`;
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#67afc5" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL('/logo-512.jpg', Astro.site)} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body>
+    <a class="sr-only" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap bar">
+        <a class="brand" href="/" aria-label="Brown Bag Boogaloo home">
+          <img src="/logo-circle.png" alt="" width="52" height="52" />
+          <span>Brown Bag<br /><b>Boogaloo</b></span>
+        </a>
+        <nav aria-label="Main">
+          <ul>
+            {nav.map((n) => (
+              <li><a href={n.href} aria-current={path === n.href ? 'page' : undefined}>
+                <span class="long">{n.label}</span><span class="short">{n.short}</span>
+              </a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main"><slot /></main>
+
+    <footer class="site-footer">
+      <div class="wrap foot">
+        <div>
+          <img src="/logo-circle.png" alt="" width="64" height="64" />
+        </div>
+        <div>
+          <p><b>Brown Bag Boogaloo</b> · Denton, Texas<br />Neighbors helping neighbors, one bag at a time.</p>
+          <p class="muted">We're an all-volunteer group, not (yet) a registered 501(c)(3), so gifts aren't tax-deductible.
+            Every dollar in and out is tracked publicly on the <a href="/brown-bag-boogaloo/#tracker">tracker</a>.</p>
+        </div>
+        <div class="foot-links">
+          {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+          {contact.phone && <a href={telHref(contact.phone)}>📞 {contact.phone}</a>}
+          {contact.email && <a href={`mailto:${contact.email}`}>✉️ {contact.email}</a>}
+        </div>
+      </div>
+      <p class="wrap muted copyright">© {year} Brown Bag Boogaloo</p>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .site-header { background: var(--sky); border-bottom: var(--line); position: sticky; top: 0; z-index: 10; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 10px; padding-bottom: 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); line-height: 1.05; font-size: 0.95rem; flex-shrink: 0; }
+  .brand img { border-radius: 50%; border: var(--line); background: var(--sky); }
+  .brand b { font-size: 1.15rem; }
+  nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; justify-content: flex-end; }
+  nav a {
+    display: block; text-decoration: none; color: var(--ink); font-weight: 650; font-size: 0.85rem;
+    padding: 6px 12px; border-radius: 99px; border: 2px solid transparent;
+  }
+  nav a:hover { border-color: var(--cocoa); color: var(--ink); }
+  nav a[aria-current='page'] { background: var(--butter); border-color: var(--cocoa); box-shadow: 2px 2px 0 var(--cocoa); }
+  .short { display: none; }
+  @media (max-width: 900px) {
+    .bar { flex-direction: column; align-items: stretch; gap: 8px; }
+    .brand { justify-content: center; }
+    nav ul { justify-content: center; }
+    .long { display: none; } .short { display: inline; }
+    nav a { font-size: 0.8rem; padding: 5px 10px; }
+  }
+  .site-footer { background: var(--cocoa); color: var(--paper); padding: 40px 0 20px; margin-top: 0; }
+  .site-footer a { color: var(--butter); }
+  .site-footer .muted { color: #e6d6c9; }
+  .foot { display: grid; grid-template-columns: auto 1fr auto; gap: 28px; align-items: start; }
+  .foot img { border-radius: 50%; border: 2.5px solid var(--paper); }
+  .foot-links { display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; }
+  .copyright { margin-top: 24px; font-size: 0.8rem; }
+  @media (max-width: 720px) { .foot { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,72 @@
+---
+// Donation buttons + QR codes. Buttons only show up once a handle is filled in
+// src/data/contact.yaml, so nothing looks broken before you're ready.
+import QRCode from 'qrcode';
+import { payLinks, contact, costPerBag, usd } from '../lib/data';
+
+const withQr = await Promise.all(
+  payLinks.map(async (p) => ({
+    ...p,
+    qr: await QRCode.toString(p.url, { type: 'svg', margin: 1, color: { dark: '#221a16', light: '#ffffff' } }),
+  })),
+);
+const wishlist = contact.donate.wishlist_url;
+---
+<div class="donate">
+  {withQr.length > 0 ? (
+    <div class="pays">
+      {withQr.map((p) => (
+        <div class="pay card">
+          <a class="qr-link" href={p.url} target="_blank" rel="noopener" aria-label={`Pay with ${p.name}`}>
+            <div class="qr" set:html={p.qr} />
+            <b>{p.name}</b><span class="handle">{p.handle}</span>
+          </a>
+          {p.note && (
+            <div class="note">
+              <span class="lbl">Please put this in the note:</span>
+              <code>{p.note}</code>
+              <button type="button" class="copy" data-copy={p.note}>Copy note</button>
+              <span class="muted tiny">Scanning the code or tapping the button fills it in for you.</span>
+            </div>
+          )}
+          <a class="btn btn--sky go" href={p.url} target="_blank" rel="noopener">Open {p.name} →</a>
+        </div>
+      ))}
+    </div>
+  ) : (
+    <div class="card soon">
+      <b>💸 Venmo &amp; Cash App links are coming in the next day or two.</b>
+      <p class="muted">Want to give right now? <a href="/contact/">Send us a note</a> and we'll sort it out.</p>
+    </div>
+  )}
+  {wishlist && <a class="btn btn--sky wl" href={wishlist} target="_blank" rel="noopener">🎁 {contact.donate.wishlist_label} →</a>}
+  <p class="muted fine">About {usd(costPerBag)} packs one bag. Gifts go straight to supplies and are tracked publicly.
+    We're not a 501(c)(3) (yet!), so donations aren't tax-deductible.</p>
+</div>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.copy[data-copy]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.copy!); b.textContent = 'Copied ✓'; }
+      catch { b.textContent = 'Select & copy above'; }
+      setTimeout(() => (b.textContent = 'Copy note'), 2000);
+    }));
+</script>
+<style>
+  .pays { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+  .pay { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; padding: 16px; }
+  .qr-link { display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); }
+  .qr-link:hover { color: var(--ink); }
+  .handle { display: block; font-size: 0.85rem; color: var(--sky-deep); margin-top: -6px; }
+  .note { display: grid; gap: 6px; justify-items: center; width: 100%; padding: 10px; border-radius: 10px; background: var(--butter); border: 2px dashed var(--cocoa); }
+  .note .lbl { font-size: 0.75rem; font-weight: 700; }
+  .note code { font: inherit; font-weight: 800; font-size: 0.9rem; background: #fff; padding: 4px 10px; border-radius: 6px; border: 1.5px solid var(--cocoa); user-select: all; }
+  .copy { font: inherit; font-size: 0.78rem; font-weight: 700; padding: 3px 12px; border-radius: 99px; border: 2px solid var(--cocoa); background: #fff; cursor: pointer; }
+  .copy:hover { background: var(--sky-pale); }
+  .tiny { font-size: 0.72rem; line-height: 1.4; }
+  .go { padding: 6px 16px; font-size: 0.85rem; }
+  .qr { width: 140px; border: 2px solid var(--cocoa); border-radius: 8px; overflow: hidden; }
+  .soon { background: var(--butter); }
+  .soon p { margin: 6px 0 0; }
+  .wl { margin-top: 18px; }
+  .fine { margin-top: 14px; }
+</style>

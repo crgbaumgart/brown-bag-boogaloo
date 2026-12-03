@@ -1,0 +1,20 @@
+---
+// The zig-zag torn edge of a paper bag. Put it right above a colored section.
+// color: which section color it should blend into (butter, sky, kraft, or paper)
+// flip:  true to point it down (use at the BOTTOM of a colored section)
+interface Props { color?: 'butter' | 'sky' | 'kraft' | 'paper'; flip?: boolean }
+const { color = 'paper', flip = false } = Astro.props;
+// build a hand-drawn-ish zigzag
+const teeth = 48;
+let d = 'M0 22 ';
+for (let i = 0; i <= teeth; i++) {
+  const x = (i / teeth) * 1200;
+  const y = i % 2 === 0 ? 22 - (i % 3 === 0 ? 4 : 0) : 6 + (i % 5 === 0 ? 4 : 0);
+  d += `L${x.toFixed(1)} ${y} `;
+}
+d += 'L1200 22 Z';
+---
+<svg class={`torn torn--${color}`} viewBox="0 0 1200 22" preserveAspectRatio="none" aria-hidden="true"
+  style={flip ? 'transform: scaleY(-1); margin-top:-1px' : 'margin-bottom:-1px'}>
+  <path d={d} fill="currentColor" />
+</svg>

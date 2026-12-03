@@ -1,0 +1,31 @@
+# ─────────────────────────────────────────────────────────────
+#  CONTACT + DONATION LINKS
+#
+#  Project contact info only. No personal names or numbers.
+#  Leave something as "" (empty quotes) and the site simply
+#  hides it. Nothing breaks.
+# ─────────────────────────────────────────────────────────────
+
+phone: "(940) 334-3389"
+email: "brown.bag.project.0@gmail.com"
+
+social:
+  instagram: ""      # just the handle, no @
+  facebook: ""       # full link
+
+donate:
+  venmo: "brownbagproject"     # handle only, no @
+  cashapp: ""                  # cashtag only, no $
+  paypal: ""                   # paypal.me name
+  # The note we ask people to put on Venmo payments, so we can tell
+  # drive money apart from everything else. Venmo links and QR codes
+  # on the site fill this in automatically.
+  venmo_note: "Brown Bag Project | Winter Drive"
+  # Wishlist link (Amazon, Target, anything). Shown as a big button.
+  wishlist_url: ""
+  wishlist_label: "Shop our wishlist"
+
+# Contact form. Get a free key at https://web3forms.com using the
+# project email above. It's safe to put here, since it can only
+# send messages TO that inbox.
+web3forms_key: ""

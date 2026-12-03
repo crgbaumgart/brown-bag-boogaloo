@@ -1,0 +1,14 @@
+// Cloudflare settings. Tells Cloudflare: "run `npm run build`, then serve
+// whatever ends up in ./dist as a plain static website." No server code.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "brown-bag-boogaloo",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  // gives every preview build its own URL
+  "preview_urls": true
+}

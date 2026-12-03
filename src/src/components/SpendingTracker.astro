@@ -1,0 +1,101 @@
+---
+// Where the money went: money in vs spent, cost per bag (estimated vs real),
+// and how the spending splits between bags handed out and bags still waiting.
+import BagIcon from './BagIcon.astro';
+import { stats, usd, prettyDate } from '../lib/data';
+
+const s = stats;
+// Bar segments, as a share of everything raised (or spent, if we spent more than raised)
+const base = Math.max(s.raised, s.spent, 1);
+const seg = [
+  { key: 'delivered', label: 'Bags handed out', value: s.spentDelivered, cls: 'delivered' },
+  { key: 'waiting', label: 'Bags packed, not handed out yet', value: s.spentWaiting, cls: 'waiting' },
+  { key: 'other', label: 'Other costs (gas, printing, food)', value: s.spentOther, cls: 'other' },
+  { key: 'left', label: 'Not spent yet', value: Math.max(s.balance, 0), cls: 'left' },
+].filter((x) => x.value > 0);
+const diff = s.actualCostPerBag != null ? s.actualCostPerBag - s.estCostPerBag : null;
+const hasData = s.raised > 0 || s.spent > 0 || s.packed > 0 || s.delivered > 0;
+const kindIcon = { in: '💵', packed: '🛍️', delivered: '🤝', other: '🧾' } as const;
+---
+<div class="tracker" id="tracker">
+  <div class="grid grid-3 money">
+    <div class="card m"><span class="lbl">Money in</span><span class="big">{usd(s.raised, false)}</span></div>
+    <div class="card m"><span class="lbl">Spent</span><span class="big">{usd(s.spent, false)}</span>
+      <span class="sub">{usd(s.spentOnBags, false)} on bags{s.spentOther > 0 && ` · ${usd(s.spentOther, false)} other`}</span></div>
+    <div class="card m hl"><span class="lbl">Still in the jar</span><span class="big">{usd(s.balance, false)}</span>
+      <span class="sub">≈ {s.canStillPack} more bags</span></div>
+  </div>
+
+  <div class="card split">
+    <h3>Every dollar, accounted for</h3>
+    {seg.length ? (
+      <>
+        <div class="bar" role="img" aria-label={seg.map((x) => `${x.label}: ${usd(x.value)}`).join(', ')}>
+          {seg.map((x) => <span class={`b ${x.cls}`} style={`flex:${x.value}`} title={`${x.label}: ${usd(x.value)}`}></span>)}
+        </div>
+        <ul class="keys">
+          {seg.map((x) => <li><i class={`dot ${x.cls}`}></i>{x.label} <b>{usd(x.value)}</b> <span class="muted">({Math.round((x.value / base) * 100)}%)</span></li>)}
+        </ul>
+      </>
+    ) : <p class="muted">Nothing raised or spent yet. This bar fills in as donations come in and bags go out.</p>}
+
+    <div class="per">
+      <div class="pc">
+        <BagIcon state="todo" size={30} />
+        <div><span class="lbl">Estimated cost per bag</span><b>{usd(s.estCostPerBag)}</b></div>
+      </div>
+      <div class="pc">
+        <BagIcon state="delivered" size={30} />
+        <div><span class="lbl">Actual cost per bag</span>
+          <b>{s.actualCostPerBag != null ? usd(s.actualCostPerBag) : 'not yet'}</b>
+          {diff != null && <span class={`chip ${diff <= 0 ? 'good' : 'over'}`}>{diff <= 0 ? `${usd(-diff)} under estimate 🎉` : `${usd(diff)} over estimate`}</span>}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {hasData && (
+    <details class="card log">
+      <summary>See every entry ({s.log.length})</summary>
+      <table>
+        <thead><tr><th>Date</th><th>What happened</th><th class="num">Amount</th></tr></thead>
+        <tbody>
+          {s.log.map((e) => (
+            <tr>
+              <td>{prettyDate(e.date, { month: 'short', day: 'numeric' })}</td>
+              <td>{kindIcon[e.kind]} {e.text}</td>
+              <td class={`num ${e.amount != null && e.amount > 0 ? 'pos' : ''}`}>{e.amount == null ? '—' : (e.amount > 0 ? '+' : '−') + usd(Math.abs(e.amount))}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </details>
+  )}
+</div>
+
+<style>
+  .money { margin-bottom: 20px; }
+  .m { display: flex; flex-direction: column; gap: 2px; padding: 18px 20px; }
+  .m.hl { background: var(--butter); }
+  .lbl { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #6b5a50; }
+  .big { font-size: 2rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.15; }
+  .sub { font-size: 0.82rem; }
+  .split { margin-bottom: 20px; }
+  .bar { display: flex; height: 34px; border: var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+  .b + .b { border-left: 2.5px solid var(--cocoa); }
+  .delivered { background: var(--kraft); }
+  .waiting { background: repeating-linear-gradient(45deg, var(--kraft-pale), var(--kraft-pale) 6px, #ead3bf 6px, #ead3bf 12px); }
+  .other { background: var(--sky); }
+  .left { background: var(--butter); }
+  .keys { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 4px; font-size: 0.88rem; }
+  .dot { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--cocoa); border-radius: 4px; margin-right: 8px; vertical-align: -2px; }
+  .per { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 22px; padding-top: 18px; border-top: 2px dashed #d8c6b8; }
+  .pc { display: flex; gap: 12px; align-items: center; }
+  .pc b { display: block; font-size: 1.4rem; }
+  .chip { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; border: 2px solid var(--cocoa); margin-top: 4px; }
+  .chip.good { background: var(--mint); }
+  .chip.over { background: var(--butter); }
+  .log summary { cursor: pointer; font-weight: 700; }
+  .log table { margin-top: 12px; }
+  .pos { color: #2f7a4f; font-weight: 700; }
+</style>
