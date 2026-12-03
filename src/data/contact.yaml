@@ -14,13 +14,13 @@ social:
   facebook: ""       # full link
 
 donate:
-  venmo: "brownbagproject"     # handle only, no @
+  venmo: "brownbagboogaloo"     # handle only, no @
   cashapp: ""                  # cashtag only, no $
   paypal: ""                   # paypal.me name
   # The note we ask people to put on Venmo payments, so we can tell
   # drive money apart from everything else. Venmo links and QR codes
   # on the site fill this in automatically.
-  venmo_note: "Brown Bag Project | Winter Drive"
+  venmo_note: "Brown Bag Boogaloo | Winter Drive"
   # Wishlist link (Amazon, Target, anything). Shown as a big button.
   wishlist_url: ""
   wishlist_label: "Shop our wishlist"
