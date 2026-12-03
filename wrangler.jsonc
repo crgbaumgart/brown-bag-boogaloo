@@ -9,11 +9,13 @@
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },
+  // Keep the brown-bag-boogaloo.<subdomain>.workers.dev address on.
+  // Preview links live on it. Once "routes" (below) exists, wrangler turns
+  // it OFF unless we say so here.
+  "workers_dev": true,
   // gives every preview build its own URL
   "preview_urls": true,
-  // The live domain. Kept here (not just in the dashboard) because every
-  // deploy re-applies this list. Anything added only in the dashboard
-  // would get removed on the next deploy.
+  // The live domain. Every deploy re-applies this list.
   "routes": [
     { "pattern": "brownbagboogaloo.org", "custom_domain": true }
   ]
