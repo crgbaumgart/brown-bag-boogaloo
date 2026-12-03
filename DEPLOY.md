@@ -42,16 +42,43 @@ Cloudflare's "Create" button now opens the Workers setup by default. That's what
 4. Deploy. You'll get a `brown-bag-boogaloo.<your-subdomain>.workers.dev` address.
 5. Under the Worker's **Settings → Build → Branch control**, check that the production branch is `main`.
 
-### 3. Domain
-- **Cloudflare Registrar** (simplest): Domain Registration → Register → search `brownbagboogaloo.org`.
-  Then Worker → **Settings → Domains & Routes → Add → Custom domain**. HTTPS is set up automatically.
-- **Porkbun instead:** buy it there, add the domain to Cloudflare (free plan), paste Cloudflare's two
-  nameservers into Porkbun, wait for it to go active, then add it under Domains & Routes.
-- Turn on **auto-renew**. Also add `www.` and have it redirect to the bare domain.
-- Update `site:` in `astro.config.mjs` to the real domain.
+### 3. Domain: `brownbagboogaloo.org` ✅ purchased
+The domain is already set in code, in three places:
+`astro.config.mjs` (`site:`), `wrangler.jsonc` (`routes`), and `public/robots.txt`.
+
+**a. Make sure the domain is "Active" in the same Cloudflare account as the Worker**
+- Bought through Cloudflare Registrar? It's already there. Skip to b.
+- Bought elsewhere (Porkbun etc.)? Cloudflare → **Add a domain** → Free plan → copy the two
+  nameservers → paste them into your registrar's "Nameservers" field. Wait until Cloudflare
+  shows the domain as **Active** (minutes to a few hours).
+
+**b. Deploy.** Merge to `main`. The `routes` entry in `wrangler.jsonc` attaches
+`brownbagboogaloo.org` to the Worker and sets up HTTPS on its own.
+> If you deploy before the domain is Active, *that build fails* and the live site stays as it was.
+> Wait for Active, then re-run the build from the Worker's **Deployments** tab.
+
+**c. Send `www` to the bare domain**
+1. Domain → **DNS → Records → Add record**: Type `AAAA`, Name `www`, IPv6 `100::`, Proxy **on** (orange cloud).
+   (A placeholder address, since the redirect rule answers before anything is looked up.)
+2. Domain → **Rules → Redirect Rules → Create rule → template "Redirect from WWW to root"**.
+   Status code `301`, keep query string on. Save.
+
+**d. Housekeeping**
+- Domain → **SSL/TLS → Edge Certificates**: turn on **Always Use HTTPS**.
+- Registrar: turn on **auto-renew**. A lapsed charity domain can get bought by someone else.
+- Leave the old `workers.dev` address on. Preview links run on it, and every page already tells
+  search engines that `brownbagboogaloo.org` is the real address (canonical tags).
+- Optional: add the site to [Google Search Console](https://search.google.com/search-console)
+  and submit `https://brownbagboogaloo.org/sitemap.xml`.
+
+**e. A matching email address (free)**
+Domain → **Email → Email Routing** → enable → add `hello@brownbagboogaloo.org` → forward to the
+project Gmail. Once a test email arrives, change `email:` in `src/data/contact.yaml`.
+(This only forwards incoming mail. Replies still go out from the Gmail address unless you set up
+Gmail's "Send mail as".)
 
 ### 4. Contact form (Web3Forms)
-1. Go to https://web3forms.com, enter the shared inbox email, and they email you an access key.
+1. Go to https://web3forms.com, enter the project email, and they email you an access key.
 2. Paste it into `web3forms_key` in `src/data/contact.yaml`.
 3. The key is **meant to be public**: it can only send mail *to* your inbox, so it's safe in the repo.
 4. Send yourself a test message after the site goes live.

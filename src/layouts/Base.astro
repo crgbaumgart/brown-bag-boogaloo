@@ -16,6 +16,9 @@ const nav = [
 const path = Astro.url.pathname.replace(/\/?$/, '/');
 const fullTitle = title === 'Home' ? 'Brown Bag Boogaloo · Denton, TX' : `${title} · Brown Bag Boogaloo`;
 const year = new Date().getFullYear();
+// Always point search engines and share links at the real domain, even when
+// someone's viewing a preview link or the old workers.dev address.
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 ---
 <!doctype html>
 <html lang="en">
@@ -27,10 +30,15 @@ const year = new Date().getFullYear();
     <meta name="theme-color" content="#67afc5" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Brown Bag Boogaloo" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL('/logo-512.jpg', Astro.site)} />
     <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
   </head>
   <body>
     <a class="sr-only" href="#main">Skip to content</a>

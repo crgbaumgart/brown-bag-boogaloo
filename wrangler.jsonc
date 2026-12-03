@@ -10,5 +10,11 @@
     "html_handling": "auto-trailing-slash"
   },
   // gives every preview build its own URL
-  "preview_urls": true
+  "preview_urls": true,
+  // The live domain. Kept here (not just in the dashboard) because every
+  // deploy re-applies this list. Anything added only in the dashboard
+  // would get removed on the next deploy.
+  "routes": [
+    { "pattern": "brownbagboogaloo.org", "custom_domain": true }
+  ]
 }

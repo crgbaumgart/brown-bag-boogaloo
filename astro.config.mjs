@@ -2,7 +2,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  // Change to the real domain once you have it (used for share previews).
+  // The real domain. Used for share previews, canonical links and the sitemap.
   site: 'https://brownbagboogaloo.org',
   output: 'static',
   trailingSlash: 'ignore',
