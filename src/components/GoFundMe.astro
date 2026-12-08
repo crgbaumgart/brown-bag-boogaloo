@@ -1,0 +1,144 @@
+---
+// GoFundMe block for Brown Bag Boogaloo.
+// Two layers:
+//  1. A branded progress bar built from the manual numbers in src/data/gofundme.ts.
+//     It renders as static HTML, so it always shows, even if GoFundMe is slow or blocked.
+//  2. GoFundMe's official widget (iframe), which shows the live total.
+// Props let you show a smaller version on other pages: <GoFundMe compact />
+import { gofundme as g } from "../data/gofundme";
+
+interface Props {
+  compact?: boolean;   // hide the story + widget; show just the bar and button
+  showWidget?: boolean;
+}
+const { compact = false, showWidget = !compact } = Astro.props;
+
+const pct = g.goal > 0 ? Math.min(100, Math.round((g.raised / g.goal) * 100)) : 0;
+const usd = (n: number) =>
+  n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+const bags = g.costPerBag ? Math.floor(g.raised / g.costPerBag) : null;
+const updated = new Date(g.lastUpdated + "T12:00:00").toLocaleDateString("en-US", {
+  month: "short", day: "numeric",
+});
+---
+
+<section class:list={["gfm", { compact }]} aria-labelledby="gfm-title">
+  <h2 id="gfm-title">Help fill the first bags</h2>
+
+  {!compact && (
+    <div class="story">
+      <p>
+        Brown Bag Boogaloo packs brown paper bags with essentials (toothpaste, soap, clean socks,
+        water, something filling to eat), plus a little comfort and local resource info.
+      </p>
+      <p>
+        <strong>One full bag costs about the same as a fast-food combo</strong>, and every dollar
+        goes straight to supplies, which we hand out person to person here in Denton.
+      </p>
+    </div>
+  )}
+
+  <div class="progress">
+    <div class="numbers">
+      <span class="raised">{usd(g.raised)}</span>
+      <span class="goal">raised of {usd(g.goal)} goal</span>
+    </div>
+    <div
+      class="bar"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax={g.goal}
+      aria-valuenow={g.raised}
+      aria-label={`${usd(g.raised)} raised of ${usd(g.goal)}`}
+    >
+      <div class="fill" style={`width:${pct}%`}></div>
+    </div>
+    <div class="meta">
+      <span>{pct}%{g.donors > 0 && ` · ${g.donors} donor${g.donors === 1 ? "" : "s"}`}</span>
+      {bags !== null && <span>≈ {bags} bag{bags === 1 ? "" : "s"} funded</span>}
+      <span class="updated">updated {updated}</span>
+    </div>
+  </div>
+
+  <a class="btn" href={g.shareUrl} target="_blank" rel="noopener">
+    Donate on GoFundMe →
+  </a>
+
+  {showWidget && (
+    <div class="widget">
+      <p class="live-label">Live total from GoFundMe:</p>
+      <iframe
+        src={g.widgetUrl}
+        title="Brown Bag Boogaloo GoFundMe"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+      ></iframe>
+    </div>
+  )}
+
+  <p class="fine">
+    Donations go through GoFundMe and are covered by the GoFundMe Giving Guarantee.
+    Brown Bag Boogaloo is a volunteer project, not a registered 501(c)(3), so donations
+    are not tax-deductible.
+  </p>
+</section>
+
+<style>
+  /* Uses your site's CSS variables if they exist; otherwise falls back to the brown-bag + baby-blue palette. */
+  .gfm {
+    --kraft: var(--color-kraft, #c8a27a);
+    --kraft-dark: var(--color-kraft-dark, #7a5a3a);
+    --blue: var(--color-baby-blue, #a7d3f2);
+    --ink: var(--color-ink, #2b2118);
+    --paper: var(--color-paper, #fbf6ef);
+
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    background: var(--paper);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    padding: clamp(1.25rem, 3vw, 2rem);
+    max-width: 44rem;
+    margin-inline: auto;
+  }
+  h2 { margin: 0 0 1rem; font-size: 1.4rem; }
+  .story p { margin: 0 0 0.75rem; line-height: 1.6; }
+
+  .progress { margin: 1.5rem 0; }
+  .numbers { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }
+  .raised { font-size: 2rem; font-weight: 700; }
+  .goal { opacity: 0.75; }
+  .bar {
+    height: 1.25rem;
+    background: var(--kraft);
+    border: 2px solid var(--ink);
+    margin: 0.5rem 0;
+    overflow: hidden;
+  }
+  .fill { height: 100%; background: var(--blue); border-right: 2px solid var(--ink); transition: width 0.6s ease; }
+  .fill[style="width:0%"] { border-right: 0; }
+  .meta { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.85rem; }
+  .updated { opacity: 0.6; margin-left: auto; }
+
+  .btn {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0.8rem 1.4rem;
+    text-decoration: none;
+    font-weight: 700;
+    border: 2px solid var(--ink);
+  }
+  .btn:hover, .btn:focus-visible { background: var(--blue); color: var(--ink); }
+
+  .widget { margin-top: 1.75rem; }
+  .live-label { font-size: 0.85rem; opacity: 0.7; margin: 0 0 0.5rem; }
+  .widget iframe { width: 100%; min-height: 540px; border: 0; background: #fff; }
+
+  .fine { font-size: 0.75rem; opacity: 0.7; margin: 1.5rem 0 0; line-height: 1.5; }
+
+  .compact { padding: 1.25rem; }
+  .compact h2 { font-size: 1.1rem; }
+  .compact .raised { font-size: 1.5rem; }
+
+  @media (prefers-reduced-motion: reduce) { .fill { transition: none; } }
+</style>

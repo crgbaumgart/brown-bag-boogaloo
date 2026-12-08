@@ -8,6 +8,8 @@ import Donate from '../components/Donate.astro';
 import GiftCalc from '../components/GiftCalc.astro';
 import { Content, frontmatter } from '../content/drive.md';
 import { drive, prettyDate, contact } from '../lib/data';
+import GoFundMe from "../components/GoFundMe.astro";
+
 
 const g = drive.giveaway;
 const needGroups = [
@@ -91,14 +93,27 @@ const shortDate = (d: string) => prettyDate(d, { weekday: 'short', month: 'short
   </section>
   <Torn color="sky" flip />
 
+  <!-- <section class="section" id="gofundme">
+    <div class="wrap donate-grid">
+      <h2>Go Fund Me</h2>
+      <p>A $400 goal provides 64 brown bags </p>
+      <GoFundMe />
+    </div>
+  </section> -->
+
   <section class="section" id="donate">
-    <div class="wrap grid grid-2 donate-grid">
+    <div class="wrap grid grid-3 donate-grid">
+      <div>
+        <h2>Go Fund Me</h2>
+        <p>A $500 goal provides 80 brown bags.</p>
+        <GoFundMe />
+      </div>
       <div>
         <h2>Chip in</h2>
         <p>No time to shop? Send a few dollars and we'll turn them into packed bags, buying in bulk so your money goes further.</p>
         <Donate />
+        <GiftCalc />
       </div>
-      <GiftCalc />
     </div>
   </section>
 
