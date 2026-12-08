@@ -12,12 +12,12 @@
 
 # 💵 Money that came in (Venmo, Cash App, cash jar, etc.)
 #    Tip: one line per day or per app is plenty. No donor names needed.
-money_in: []
-#  - { date: 2026-12-05, from: "Venmo", amount: 150 }
-#  - { date: 2026-12-05, from: "Cash at work", amount: 40 }
+money_in:
+  - { date: 2026-11-29, from: "Venmo", amount: 10 }
+  - { date: 2026-12-02, from: "Venmo", amount: 6.19 }
 
 # 🛍️ Bags we bought supplies for and packed
-#    bags = how many finished bags this batch made
+#    bags = how many finished bags this batch made 
 #    cost = what we spent on that batch, all-in
 bags_packed: []
 #  - { date: 2026-12-08, bags: 50, cost: 312.40, note: "Amazon bulk order + Sam's water" }
