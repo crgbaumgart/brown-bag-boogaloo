@@ -15,6 +15,7 @@
   "workers_dev": true,
   // gives every preview build its own URL
   "preview_urls": true,
+  "previews": {},
   // The live domain. Every deploy re-applies this list.
   "routes": [
     { "pattern": "brownbagboogaloo.org", "custom_domain": true }
